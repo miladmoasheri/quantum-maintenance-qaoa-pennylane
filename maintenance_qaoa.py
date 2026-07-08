@@ -147,7 +147,7 @@ def brute_force_best_schedule():
     return best_schedule, best_metrics
 
 
-def run_qaoa(p=2, steps=80, seed=7):
+def run_qaoa(p=2, steps=80, seed=7, show_progress=False):
     """Run a small PennyLane QAOA optimization and return the most likely bitstring."""
     np.random.seed(seed)
 
@@ -176,8 +176,10 @@ def run_qaoa(p=2, steps=80, seed=7):
     params = 0.01 * np.random.random(size=(2, p), requires_grad=True)
     optimizer = qml.AdamOptimizer(stepsize=0.08)
 
-    for _ in range(steps):
+    for step in range(steps):
         params = optimizer.step(cost_circuit, params)
+        if show_progress and (step + 1) % 20 == 0:
+            print(f"  QAOA optimization step {step + 1}/{steps}", flush=True)
 
     probabilities = probability_circuit(params)
     best_index = int(np.argmax(probabilities))

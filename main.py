@@ -1,5 +1,7 @@
 """Command-line entry point for the preventive maintenance QAOA demo."""
 
+print("Loading PennyLane and project code...", flush=True)
+
 from maintenance_qaoa import (
     MACHINES,
     brute_force_best_schedule,
@@ -55,7 +57,9 @@ def main():
     print_machine_data()
 
     classical_schedule, classical_metrics = brute_force_best_schedule()
-    qaoa_result = run_qaoa(p=2, steps=80, seed=7)
+    print("Running QAOA optimization. This may take a few seconds...")
+    qaoa_result = run_qaoa(p=2, steps=80, seed=7, show_progress=True)
+    print()
 
     print_result(
         "Classical brute-force best feasible solution",
